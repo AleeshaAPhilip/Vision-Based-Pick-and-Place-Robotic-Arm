@@ -1,5 +1,5 @@
 import cv2
-
+from logger import Logger
 from color_detection import ColorDetector
 from serial_controller import SerialController
 import config
@@ -20,12 +20,13 @@ def main():
     cap.set(cv2.CAP_PROP_FRAME_HEIGHT, config.FRAME_HEIGHT)
 
     if not cap.isOpened():
-        print("[ERROR] Unable to open camera.")
+        Logger.error("Unable to open camera.")
         return
 
     last_command = None
 
-    print("Press 'Q' to quit.")
+    Logger.info("Starting Vision-Based Pick-and-Place Robotic Arm")
+    Logger.info("Press 'Q' to quit.")
 
     while True:
 

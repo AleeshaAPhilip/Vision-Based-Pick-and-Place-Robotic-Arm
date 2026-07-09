@@ -1,5 +1,10 @@
 # Vision-Based Pick-and-Place Robotic Arm
 
+![Python](https://img.shields.io/badge/Python-3.x-blue.svg)
+![OpenCV](https://img.shields.io/badge/OpenCV-4.x-green.svg)
+![Arduino](https://img.shields.io/badge/Arduino-Uno-00979D.svg)
+![License](https://img.shields.io/badge/License-MIT-yellow.svg)
+
 A vision-guided robotic arm that automatically detects colored objects using computer vision and performs pick-and-place operations using an Arduino Uno and a 3-DOF robotic arm. The system combines OpenCV-based image processing with embedded control to demonstrate an affordable industrial automation solution.
 
 ---
