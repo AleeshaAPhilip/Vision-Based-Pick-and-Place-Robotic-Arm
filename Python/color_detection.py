@@ -1,6 +1,6 @@
 import cv2
 import numpy as np
-
+import config
 
 class ColorDetector:
     def __init__(self):
@@ -57,7 +57,7 @@ class ColorDetector:
 
                 area = cv2.contourArea(contour)
 
-                if area < 700:
+                if area < config.MIN_OBJECT_AREA:
                     continue
 
                 x, y, w, h = cv2.boundingRect(contour)

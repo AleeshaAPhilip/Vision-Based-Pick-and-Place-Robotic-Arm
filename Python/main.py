@@ -2,19 +2,25 @@ import cv2
 
 from color_detection import ColorDetector
 from serial_controller import SerialController
+import config
 
 
 def main():
 
     detector = ColorDetector()
 
-    # Change COM3 if your Arduino uses another COM port
-    arduino = SerialController(port="COM3", baudrate=9600)
+    arduino = SerialController(
+        port=config.SERIAL_PORT,
+        baudrate=config.BAUD_RATE
+    )
 
-    cap = cv2.VideoCapture(0)
+    cap = cv2.VideoCapture(config.CAMERA_INDEX)
+
+    cap.set(cv2.CAP_PROP_FRAME_WIDTH, config.FRAME_WIDTH)
+    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, config.FRAME_HEIGHT)
 
     if not cap.isOpened():
-        print("Unable to open camera.")
+        print("[ERROR] Unable to open camera.")
         return
 
     last_command = None
@@ -30,32 +36,26 @@ def main():
 
         frame, objects = detector.detect(frame)
 
-        if len(objects) > 0:
+        if objects:
 
             color = objects[0]["color"]
 
-            command_map = {
-                "Red": "R",
-                "Green": "G",
-                "Blue": "B",
-                "Yellow": "Y"
-            }
-
-            command = command_map[color]
+            command = config.COMMANDS[color]
 
             if command != last_command:
+
                 arduino.send_command(command)
+
                 last_command = command
 
-        cv2.imshow("Vision Based Pick-and-Place Robotic Arm", frame)
+        cv2.imshow(config.WINDOW_NAME, frame)
 
-        key = cv2.waitKey(1) & 0xFF
-
-        if key == ord('q'):
+        if cv2.waitKey(1) & 0xFF == ord('q'):
             break
 
     cap.release()
     arduino.close()
+
     cv2.destroyAllWindows()
 
 
