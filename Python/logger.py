@@ -1,3 +1,10 @@
+"""
+logger.py
+
+Provides simple timestamped logging functions
+for project debugging and monitoring.
+"""
+
 from datetime import datetime
 
 

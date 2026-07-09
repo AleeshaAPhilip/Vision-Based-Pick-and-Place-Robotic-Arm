@@ -1,8 +1,17 @@
+"""
+color_detection.py
+
+Performs real-time color detection using OpenCV.
+Detects Red, Green, Blue, and Yellow objects and returns
+their bounding boxes and center coordinates.
+"""
+
 import cv2
 import numpy as np
 import config
 
 class ColorDetector:
+    """Detects colored objects from camera frames."""
     def __init__(self):
         self.colors = {
             "Red": [
@@ -21,6 +30,17 @@ class ColorDetector:
         }
 
     def detect(self, frame):
+        """
+    Detect colored objects in the given frame.
+
+    Args:
+        frame: Image frame captured from the camera.
+
+    Returns:
+        tuple:
+            - Annotated frame
+            - List of detected objects
+    """
         hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
 
         detected_objects = []

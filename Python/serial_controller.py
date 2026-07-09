@@ -1,8 +1,16 @@
+"""
+serial_controller.py
+
+Handles serial communication between Python
+and the Arduino Uno.
+"""
+
 import serial
 import time
 
 
 class SerialController:
+    """Manages communication with the Arduino."""
     def __init__(self, port="COM3", baudrate=9600):
         self.serial_port = None
 

@@ -1,3 +1,11 @@
+"""
+config.py
+
+Stores all configurable project settings,
+including camera, serial communication,
+and object detection parameters.
+"""
+
 # Camera Configuration
 CAMERA_INDEX = 0
 FRAME_WIDTH = 640

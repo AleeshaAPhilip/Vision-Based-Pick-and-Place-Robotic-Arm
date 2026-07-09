@@ -1,3 +1,11 @@
+"""
+main.py
+
+Main application for the Vision-Based Pick-and-Place Robotic Arm.
+Captures video, detects object colors, and sends commands
+to the Arduino for robotic arm control.
+"""
+
 import cv2
 from logger import Logger
 from color_detection import ColorDetector
